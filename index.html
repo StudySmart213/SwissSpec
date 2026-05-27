@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>SWISSSPEC | PRIVATE FORGED DIVISION</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Montserrat',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#020202;
+color:white;
+overflow-x:hidden;
+}
+
+body::-webkit-scrollbar{
+width:6px;
+}
+
+body::-webkit-scrollbar-thumb{
+background:#ff0000;
+}
+
+a{
+text-decoration:none;
+color:white;
+}
+
+section{
+padding:140px 8%;
+position:relative;
+}
+
+.navbar{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:28px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(0,0,0,0.7);
+backdrop-filter:blur(18px);
+z-index:9999;
+border-bottom:1px solid rgba(255,255,255,0.05);
+}
+
+.logo{
+font-size:42px;
+font-weight:900;
+letter-spacing:6px;
+}
+
+.logo span{
+color:#ff0000;
+}
+
+.nav-links{
+display:flex;
+gap:45px;
+}
+
+.nav-links a{
+font-size:13px;
+font-weight:600;
+letter-spacing:2px;
+transition:0.3s;
+}
+
+.nav-links a:hover{
+color:#ff0000;
+}
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+
+background:
+linear-gradient(rgba(0,0,0,0.55),rgba(0,0,0,0.92)),
+url('https://cdn.discordapp.com/attachments/1332414164685033606/1508925179521404981/ChatGPT_Image_26._Mai_2026_22_09_03.png?ex=6a174f95&is=6a15fe15&hm=a38125cd4498190f3439e9b288d7a768472221444acd010752decd20413d200e&');
+
+background-size:cover;
+background-position:center;
+}
+
+.hero::before{
+content:'';
+position:absolute;
+width:1200px;
+height:1200px;
+background:radial-gradient(circle,#ff0000 0%,transparent 70%);
+opacity:0.13;
+filter:blur(120px);
+animation:pulse 8s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.2);}
+100%{transform:scale(1);}
+}
+
+.hero-content{
+position:relative;
+z-index:10;
+max-width:1300px;
+}
+
+.private-tag{
+display:inline-block;
+padding:12px 22px;
+border:1px solid rgba(255,255,255,0.12);
+margin-bottom:35px;
+font-size:12px;
+letter-spacing:3px;
+background:rgba(255,255,255,0.04);
+backdrop-filter:blur(15px);
+}
+
+.hero h1{
+font-size:145px;
+line-height:0.9;
+font-weight:900;
+text-transform:uppercase;
+letter-spacing:-5px;
+}
+
+.hero h1 span{
+color:#ff0000;
+}
+
+.hero p{
+margin-top:35px;
+font-size:22px;
+line-height:2;
+color:#c7c7c7;
+max-width:950px;
+margin-inline:auto;
+}
+
+.hero-buttons{
+margin-top:50px;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:18px 38px;
+font-size:13px;
+font-weight:700;
+letter-spacing:2px;
+text-transform:uppercase;
+border:none;
+cursor:pointer;
+transition:0.4s;
+}
+
+.btn-primary{
+background:#ff0000;
+color:white;
+box-shadow:0 0 40px rgba(255,0,0,0.3);
+}
+
+.btn-primary:hover{
+transform:translateY(-5px);
+background:#d40000;
+}
+
+.btn-secondary{
+background:transparent;
+border:1px solid rgba(255,255,255,0.12);
+color:white;
+}
+
+.btn-secondary:hover{
+border-color:#ff0000;
+color:#ff0000;
+}
+
+.partners{
+padding:50px 8%;
+border-top:1px solid rgba(255,255,255,0.05);
+border-bottom:1px solid rgba(255,255,255,0.05);
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:50px;
+background:#050505;
+}
+
+.partner{
+font-size:22px;
+font-weight:700;
+letter-spacing:3px;
+color:#6f6f6f;
+transition:0.3s;
+}
+
+.partner:hover{
+color:white;
+}
+
+.section-title{
+font-size:90px;
+font-weight:900;
+text-transform:uppercase;
+line-height:1;
+margin-bottom:25px;
+}
+
+.section-title span{
+color:#ff0000;
+}
+
+.section-sub{
+max-width:900px;
+line-height:2;
+font-size:18px;
+color:#a6a6a6;
+margin-bottom:80px;
+}
+
+.products-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+gap:35px;
+}
+
+.product-card{
+background:#070707;
+border:1px solid rgba(255,255,255,0.06);
+overflow:hidden;
+position:relative;
+transition:0.5s;
+}
+
+.product-card:hover{
+transform:translateY(-12px);
+border-color:#ff0000;
+box-shadow:0 0 60px rgba(255,0,0,0.14);
+}
+
+.product-image{
+height:450px;
+overflow:hidden;
+background:black;
+}
+
+.product-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.6s;
+}
+
+.product-card:hover img{
+transform:scale(1.05);
+}
+
+.product-info{
+padding:40px;
+}
+
+.series{
+font-size:12px;
+letter-spacing:3px;
+color:#ff0000;
+margin-bottom:15px;
+}
+
+.product-info h3{
+font-size:45px;
+margin-bottom:15px;
+font-weight:800;
+}
+
+.product-info p{
+line-height:2;
+color:#bbbbbb;
+margin-bottom:25px;
+}
+
+.compatibility{
+display:flex;
+flex-wrap:wrap;
+gap:10px;
+margin-bottom:30px;
+}
+
+.compatibility span{
+padding:12px 18px;
+background:#101010;
+border:1px solid rgba(255,255,255,0.08);
+font-size:12px;
+letter-spacing:1px;
+}
+
+.request-box{
+padding:25px;
+background:#0d0d0d;
+border:1px solid rgba(255,255,255,0.05);
+margin-top:15px;
+}
+
+.request-box h4{
+font-size:18px;
+margin-bottom:12px;
+}
+
+.request-box p{
+font-size:14px;
+line-height:1.9;
+margin-bottom:18px;
+color:#9d9d9d;
+}
+
+.specs{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:30px;
+margin-top:60px;
+}
+
+.spec-box{
+background:#090909;
+padding:40px;
+border:1px solid rgba(255,255,255,0.05);
+transition:0.3s;
+}
+
+.spec-box:hover{
+border-color:#ff0000;
+transform:translateY(-8px);
+}
+
+.spec-box h3{
+font-size:28px;
+margin-bottom:20px;
+}
+
+.spec-box p{
+line-height:1.9;
+color:#a8a8a8;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:20px;
+}
+
+.gallery-item{
+position:relative;
+overflow:hidden;
+height:420px;
+}
+
+.gallery-item img{
+width:100%;
+height:100%;
+object-fit:cover;
+transition:0.5s;
+}
+
+.gallery-item:hover img{
+transform:scale(1.08);
+}
+
+.overlay{
+position:absolute;
+bottom:0;
+left:0;
+width:100%;
+padding:30px;
+background:linear-gradient(transparent,rgba(0,0,0,0.95));
+}
+
+.overlay h3{
+font-size:32px;
+margin-bottom:10px;
+}
+
+.overlay p{
+color:#c2c2c2;
+}
+
+.contact-section{
+background:
+linear-gradient(rgba(0,0,0,0.82),rgba(0,0,0,0.94)),
+url('https://cdn.discordapp.com/attachments/1332414164685033606/1508925338376212660/ChatGPT_Image_26._Mai_2026_22_10_22.png?ex=6a174fbb&is=6a15fe3b&hm=7b9fcd742e8ca815110ba351a7a261bf8e640bcba2dc1cbf34fc51e0743439fa&');
+
+background-size:cover;
+background-position:center;
+text-align:center;
+}
+
+.contact-section h2{
+font-size:100px;
+font-weight:900;
+margin-bottom:25px;
+}
+
+.contact-section h2 span{
+color:#ff0000;
+}
+
+.contact-section p{
+max-width:950px;
+margin:auto;
+line-height:2;
+font-size:18px;
+color:#c8c8c8;
+margin-bottom:50px;
+}
+
+.footer{
+padding:100px 8%;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:50px;
+background:#030303;
+border-top:1px solid rgba(255,255,255,0.05);
+}
+
+.footer h3{
+font-size:24px;
+margin-bottom:25px;
+}
+
+.footer p,
+.footer a{
+display:block;
+color:#969696;
+line-height:2;
+margin-bottom:10px;
+}
+
+.footer a:hover{
+color:#ff0000;
+}
+
+.bottom{
+padding:25px;
+text-align:center;
+background:black;
+border-top:1px solid rgba(255,255,255,0.05);
+color:#6e6e6e;
+}
+
+@media(max-width:1000px){
+
+.hero h1{
+font-size:75px;
+}
+
+.section-title{
+font-size:55px;
+}
+
+.nav-links{
+display:none;
+}
+
+.contact-section h2{
+font-size:55px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+
+<div class="logo">
+SS<span>SPEC</span>
+</div>
+
+<div class="nav-links">
+<a href="#">STARTSEITE</a>
+<a href="#">PRIVATE COLLECTION</a>
+<a href="#">BUILDS</a>
+<a href="#">PARTNERS</a>
+<a href="#">CONTACT</a>
+</div>
+
+</nav>
+
+<section class="hero">
+
+<div class="hero-content">
+
+<div class="private-tag">
+PRIVATE FORGED DIVISION
+</div>
+
+<h1>
+ENGINEERED <span>FOR ELITE</span>
+</h1>
+
+<p>
+SWISSSPEC entwickelt exklusive Schmiedefelgen
+für Luxus-Tuner, internationale Fahrzeugveredler
+und ausgewählte Premium-Autohäuser weltweit.
+Keine öffentliche Massenproduktion.
+Keine Standardkunden.
+Nur exklusive Partnerschaften.
+</p>
+
+<div class="hero-buttons">
+
+<button class="btn btn-primary">
+PARTNER WERDEN
+</button>
+
+<button class="btn btn-secondary">
+PRIVATE COLLECTION
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="partners">
+
+<div class="partner">MANSORY</div>
+<div class="partner">ABT</div>
+<div class="partner">NOVITEC</div>
+<div class="partner">BRABUS</div>
+<div class="partner">M PERFORMANCE</div>
+<div class="partner">TECHART</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">
+PRIVATE <span>COLLECTION</span>
+</h2>
+
+<p class="section-sub">
+Jede Felge wird individuell gefertigt,
+auf Fahrzeug und Partner angepasst
+und exklusiv nur über autorisierte Händler
+und internationale Fahrzeugveredler angeboten.
+</p>
+
+<div class="products-grid">
+
+<div class="product-card">
+
+<div class="product-image">
+<img src="https://cdn.discordapp.com/attachments/1332414164685033606/1508925338376212660/ChatGPT_Image_26._Mai_2026_22_10_22.png?ex=6a174fbb&is=6a15fe3b&hm=7b9fcd742e8ca815110ba351a7a261bf8e640bcba2dc1cbf34fc51e0743439fa&">
+</div>
+
+<div class="product-info">
+
+<div class="series">
+SIGNATURE SERIES
+</div>
+
+<h3>SS-X01</h3>
+
+<p>
+Unsere kompromissloseste Forged Felge.
+Entwickelt für Hypercars,
+Luxury SUVs und High-End Widebody Builds.
+</p>
+
+<div class="compatibility">
+<span>Lamborghini Revuelto</span>
+<span>Rolls-Royce Cullinan</span>
+<span>AMG GT Black Series</span>
+<span>Porsche 911 Turbo S</span>
+</div>
+
+<div class="request-box">
+
+<h4>PREIS AUF ANFRAGE</h4>
+
+<p>
+Exklusiv erhältlich über autorisierte Partner,
+Fahrzeugveredler und internationale Händler.
+</p>
+
+<button class="btn btn-primary">
+PER E-MAIL KONTAKTIEREN
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="product-card">
+
+<div class="product-image">
+<img src="https://cdn.discordapp.com/attachments/1332414164685033606/1509274936290840606/4e075e46-e9a5-4b65-8458-4d97109d3975_1.png?ex=6a189551&is=6a1743d1&hm=8b4e741bc2c899d9e448169c882b9db370008433756305446020a733e95f5f58&">
+</div>
+
+<div class="product-info">
+
+<div class="series">
+BLACK EDITION
+</div>
+
+<h3>SS-MESH</h3>
+
+<p>
+Multi-Spoke Luxury Forged Wheel
+für Premium Limousinen,
+Luxury Sedans und Performance Builds.
+</p>
+
+<div class="compatibility">
+<span>BMW M5 F90</span>
+<span>Audi RS7</span>
+<span>E63S AMG</span>
+<span>Panamera Turbo</span>
+</div>
+
+<div class="request-box">
+
+<h4>PRIVATE DISTRIBUTION</h4>
+
+<p>
+Nur für ausgewählte Händler,
+Luxury Garages und internationale Tuning Partner.
+</p>
+
+<button class="btn btn-primary">
+PER E-MAIL KONTAKTIEREN
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="product-card">
+
+<div class="product-image">
+<img src="https://cdn.discordapp.com/attachments/1332414164685033606/1509277252364406844/ChatGPT_Image_27._Mai_2026_21_27_01.png?ex=6a189779&is=6a1745f9&hm=0f9dc23053cae559e564c4fddbe84a8b6ac5e171c198b92a9037ed0495e7d06f&">
+</div>
+
+<div class="product-info">
+
+<div class="series">
+HYPERCAR DIVISION
+</div>
+
+<h3>SS-TURBINE</h3>
+
+<p>
+Futuristische Hypercar Schmiedefelge
+für extreme Luxus- und Track Builds.
+</p>
+
+<div class="compatibility">
+<span>Ferrari SF90</span>
+<span>Bugatti Chiron</span>
+<span>McLaren 765LT</span>
+<span>Aventador SVJ</span>
+</div>
+
+<div class="request-box">
+
+<h4>LIMITED PRODUCTION</h4>
+
+<p>
+Individuelle Produktion
+mit exklusiver Seriennummer und Zertifikat.
+</p>
+
+<button class="btn btn-primary">
+PER E-MAIL KONTAKTIEREN
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="specs">
+
+<div class="spec-box">
+<h3>GPS TRACKING</h3>
+<p>
+Integriertes Live Tracking System
+für maximale Sicherheit und Fahrzeugüberwachung.
+</p>
+</div>
+
+<div class="spec-box">
+<h3>FORGED 6061-T6</h3>
+<p>
+Aerospace Aluminium
+für maximale Stabilität bei minimalem Gewicht.
+</p>
+</div>
+
+<div class="spec-box">
+<h3>PRIVATE CLIENTS</h3>
+<p>
+Keine öffentliche Massenproduktion.
+Nur ausgewählte Business Kunden.
+</p>
+</div>
+
+<div class="spec-box">
+<h3>CUSTOM FINISH</h3>
+<p>
+Gloss Black, Satin Bronze,
+Carbon Edition und individuelle Farben.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section>
+
+<h2 class="section-title">
+PREMIUM <span>BUILDS</span>
+</h2>
+
+<p class="section-sub">
+SWISSSPEC auf exklusiven Fahrzeugen
+internationaler Tuning Partner.
+</p>
+
+<div class="gallery">
+
+<div class="gallery-item">
+
+<img src="https://cdn.discordapp.com/attachments/1332414164685033606/1509281876278513725/ChatGPT_Image_27._Mai_2026_21_47_10.png?ex=6a189bc8&is=6a174a48&hm=dca9c6bfcc8bd76e953537be38c5399cccd16d87a57e2a4a65dbcdd1d24b5f2b&">
+
+<div class="overlay">
+<h3>Lamborghini Revuelto</h3>
+<p>SS-X01 Signature Series</p>
+</div>
+
+</div>
+
+<div class="gallery-item">
+
+<img src="https://cdn.discordapp.com/attachments/1332414164685033606/1509282873817956362/ChatGPT_Image_27._Mai_2026_21_49_50.png?ex=6a189cb6&is=6a174b36&hm=ae57603da3d3eda8402ee5be924c38b7e8ec5d7ac2d46df629fdb1650fc73fb2&">
+
+<div class="overlay">
+<h3>BMW M5 F90</h3>
+<p>SS-MESH Black Edition</p>
+</div>
+
+</div>
+
+<div class="gallery-item">
+
+<img src="https://cdn.discordapp.com/attachments/1332414164685033606/1509287514018418789/ChatGPT_Image_27._Mai_2026_22_09_05.png?ex=6a18a108&is=6a174f88&hm=a6618d49867f96ecd64ad5389fc2e7e82bb744ec6c147f12586a99f25eef5b53&">
+
+<div class="overlay">
+<h3>Ferrari SF90</h3>
+<p>SS-TURBINE Hypercar Series</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="contact-section">
+
+<h2>
+PRIVATE <span>PARTNERSHIP</span>
+</h2>
+
+<p>
+SWISSSPEC arbeitet ausschließlich mit
+internationalen Fahrzeugveredlern,
+Luxus-Autohäusern,
+Premium Tunern und ausgewählten Händlern zusammen.
+Für Kooperationen,
+Business Partnerschaften
+oder individuelle Projekte kontaktieren Sie uns bitte direkt per E-Mail.
+</p>
+
+<button class="btn btn-primary">
+CONTACT@SWISSSPEC.COM
+</button>
+
+</section>
+
+<footer class="footer">
+
+<div>
+<h3>SWISSSPEC</h3>
+<p>
+Private Forged Division
+für exklusive Automotive Projekte weltweit.
+</p>
+</div>
+
+<div>
+<h3>NAVIGATION</h3>
+<a href="#">Startseite</a>
+<a href="#">Private Collection</a>
+<a href="#">Builds</a>
+<a href="#">Partners</a>
+</div>
+
+<div>
+<h3>KONTAKT</h3>
+<p>contact@swissspec.com</p>
+<p>Berlin / Zürich / Dubai</p>
+<p>Private Distribution Only</p>
+<p>Mehrin the Mainy und Erdem</p>
+</div>
+
+<div>
+<h3>PARTNER</h3>
+<p>Mansory</p>
+<p>ABT</p>
+<p>Novitec</p>
+<p>Brabus</p>
+</div>
+
+</footer>
+
+<div class="bottom">
+© 2026 SWISSSPEC — PRIVATE FORGED DIVISION
+</div>
+
+</body>
+</html>
